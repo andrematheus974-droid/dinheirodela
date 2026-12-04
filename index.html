@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dinheiro Dela | Teste gratuito</title>
+<meta name="description" content="Descubra em 2 minutos pra onde está indo o seu dinheiro e como fazer ele durar o mês inteiro.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#CB0023">
+<link rel="icon" type="image/svg+xml" href="imagens/icone.svg">
+<link rel="apple-touch-icon" href="imagens/icone-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dinheiro Dela | Teste gratuito">
+<meta property="og:description" content="Descubra em 2 minutos pra onde está indo o seu dinheiro.">
+<meta property="og:image" content="imagens/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preload" as="image" href="imagens/sem.webp" fetchpriority="high">
+<link rel="preload" as="image" href="imagens/com.webp" fetchpriority="high">
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<style>
+/* VOICE: acolhedor, direto, de amiga que já passou por isso
+   IDEA: um quiz de celular que vira o diagnóstico do mês dela
+   PICTURE: telas do próprio app (gráfico, envelopes, cofrinho) desenhadas em HTML
+   COLOUR and TYPE: bege #FDF6EC fundo, vermelho #CB0023 ação, rosa #FF8FA6 apoio, verde só para "sobrou"; Baloo 2 + Nunito
+   LAYOUT: coluna única de 440px, uma tela por vez, barra de progresso no topo */
+:root{color-scheme:light;--bg:#FDF6EC;--ink:#2B1A1D;--soft:#6d5559;--red:#CB0023;--pink:#FF8FA6;--pinkl:#FFE3E9;--card:#fff;--line:#f0e2d6;--green:#1f8a4c;--greenl:#e3f4ea;--go:#00B85C;--god:#00843F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:440px;margin:0 auto;padding:16px 18px 40px;min-height:100vh}
+.top{display:flex;align-items:center;gap:10px;height:40px}
+.back{width:40px;height:40px;border:0;background:none;font-size:22px;color:var(--soft);cursor:pointer;border-radius:10px}
+.back[hidden]{visibility:hidden;display:block}
+.brand{flex:1;text-align:center;font-family:"Baloo 2";font-weight:800;color:var(--red);font-size:20px;margin-right:40px}
+.bar{height:6px;background:#f3e3d4;border-radius:9px;overflow:hidden;margin:6px 0 22px}
+.bar i{display:block;height:100%;background:var(--pink);border-radius:9px;transition:width .35s}
+.screen{animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:32px}h2{font-size:26px}h3{font-size:20px}
+.lead{color:var(--soft);margin:0 0 18px}
+.hl{color:var(--red)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:14px 16px;margin:0 0 10px;border:2px solid var(--line);background:var(--card);border-radius:16px;font:600 16px/1.3 Nunito;color:var(--ink);text-align:left;cursor:pointer}
+.opt:hover,.opt:focus-visible{border-color:var(--pink);outline:none;background:var(--pinkl)}
+.opt span{flex:1}.opt .ic{flex:none;width:32px;height:32px;display:grid;place-items:center;font-size:30px;color:var(--red)}.ic i{--ph-duotone-opacity:.35}.opt b{color:var(--pink);font-size:22px}
+.cta{text-align:center;text-decoration:none;line-height:58px!important;display:block;width:100%;min-height:58px;border:0;border-radius:16px;background:var(--red);color:#fff;font:800 17px/1.2 Nunito;cursor:pointer;box-shadow:0 6px 0 #8f0019;margin:18px 0 8px}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 #8f0019}
+.ticks{display:flex;justify-content:center;gap:16px;font-size:14px;color:var(--soft)}
+.cg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}.cg2>div{position:relative;border:4px solid var(--red);border-radius:18px;overflow:hidden}.cg2 .c{border-color:var(--go)}.cg2 img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 30%}.cg2 span{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:99px}.cg2 .c span{background:var(--go)}
+.cg{margin:8px 0 4px}.cr{display:grid;grid-template-columns:1fr 1fr;gap:4px;border:4px solid var(--red);border-radius:18px;overflow:hidden;margin-bottom:10px;background:var(--red)}.cr.c{border-color:var(--go);background:var(--go)}.cr img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%;display:block}
+.appshot{display:block;width:100%;border-radius:18px;margin:14px 0;box-shadow:0 10px 24px rgba(43,26,29,.12)}
+.cover{display:block;width:100%;border-radius:22px;margin:6px 0 4px;box-shadow:0 10px 24px rgba(43,26,29,.12)}.ph2{display:flex;gap:14px;align-items:center;margin-bottom:6px}.ph2 img{width:84px;height:84px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 25%;border:3px solid var(--pink)}
+.pimg{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;margin:4px 0 12px}
+.mat{position:relative;max-height:430px;overflow:hidden;border-radius:16px;box-shadow:0 8px 20px rgba(43,26,29,.1);margin:14px 0;transition:max-height .5s}.mat img{display:block;width:100%}.mat.open{max-height:2000px}.mat .more{position:absolute;left:0;right:0;bottom:0;height:110px;border:0;background:linear-gradient(transparent,#fff 60%);color:var(--red);font:800 15px Nunito;padding-top:60px;cursor:pointer}.mat.open .more{display:none}
+.news{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 20px rgba(43,26,29,.08);margin:14px 0}.nt{background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:9px 14px;display:flex;gap:8px;align-items:center}.nt i{font-size:18px}.nb{padding:14px}.nh{display:block;font:800 20px/1.15 'Baloo 2';margin-bottom:10px}.ns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.ns div{background:var(--pinkl);border-radius:12px;padding:10px}.ns b{display:block;font:800 30px/1 'Baloo 2';color:var(--red)}.ns span{font-size:13px}.nb p{margin:0 0 10px;font-size:15px}.nq{border-left:4px solid var(--pink);padding-left:10px;font-style:italic}.nq small{font-style:normal;color:var(--soft)}.nf{font-size:12px!important;color:var(--soft);margin:0!important}
+.slot{border:2px dashed var(--pink);border-radius:14px;padding:14px;color:var(--soft);font-size:14px;background:#fff8fa;margin:14px 0}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:5}.foot .cta{max-width:404px;margin:0 auto}.foot:empty{display:none}.wrap{padding-bottom:120px}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:28px}
+</style>
+
+<div class="wrap">
+  <div class="top"><button class="back" id="back" aria-label="Voltar" hidden>←</button><div class="brand">Dinheiro Dela</div></div>
+  <div class="bar"><i id="prog" style="width:0"></i></div>
+  <main id="app"><h1 style="text-align:center">Esse aplicativo está fazendo o salário durar o mês INTEIRO… <span class="hl">sem ganhar mais.</span></h1></main>
+  <div class="foot" id="foot"></div>
+</div>
+
+<style>
+/* telas do app */
+.phone{background:#fff;border-radius:26px;padding:16px;box-shadow:0 14px 30px rgba(43,26,29,.12);border:1px solid var(--line);margin:14px auto;max-width:320px}
+.ptop{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-bottom:8px}
+.big{font-family:"Baloo 2";font-weight:800;font-size:30px;line-height:1}
+.pos{color:var(--green)}
+.row{display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0}
+.row .l{width:92px}.row .t{flex:1;height:10px;background:#f6ece3;border-radius:9px;overflow:hidden}
+.row .t i{display:block;height:100%;border-radius:9px}
+.row .v{width:62px;text-align:right;font-weight:800;white-space:nowrap}
+.env{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.env div{background:var(--bg);border-radius:12px;padding:8px;font-size:12px;text-align:center}
+.env b{display:block;font-size:14px}
+.pig{display:flex;align-items:center;gap:10px;margin-top:10px;background:var(--greenl);border-radius:14px;padding:10px;font-size:14px}
+.pig .t{flex:1;height:10px;background:#fff;border-radius:9px;overflow:hidden}.pig .t i{display:block;height:100%;width:62%;background:var(--green)}
+/* antes/depois */
+.ba{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}
+.ba>div{flex:0 0 86%;scroll-snap-align:center;border-radius:18px;padding:16px}
+.sem{background:#fff;border:2px solid var(--line)}.com{background:var(--pinkl);border:2px solid var(--pink)}
+.ba ul{list-style:none;padding:0;margin:8px 0 0}.ba li{margin:8px 0;font-size:15px}
+.dots{text-align:center;font-size:13px;color:var(--soft)}
+/* antes/depois visual */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 4px}
+.vs>div{border-radius:18px;padding:12px;text-align:center}
+.vs .s{background:#efe7e0;border:2px solid #ddd0c4}.vs .c{background:var(--greenl);border:2px solid var(--go)}
+.vs .tag{font-weight:800;font-size:13px;border-radius:99px;padding:3px 10px;display:inline-block;margin-bottom:8px}
+.vs .s .tag{background:#cfc2b6;color:#4a3b3e}.vs .c .tag{background:var(--go);color:#fff}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scene{aspect-ratio:4/5;border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden}
+.vs .s .scene{background:linear-gradient(#d9d2cc,#c8beb6)}.vs .c .scene{background:linear-gradient(#fff4d6,#ffd9e1)}
+.scene i{font-size:76px}.vs .s .scene i{color:#7a6a6d}.vs .c .scene i{color:var(--red)}
+.scene .val{position:absolute;bottom:10px;left:0;right:0;font:800 22px "Baloo 2"}
+.vs .s .val{color:var(--red)}.vs .c .val{color:var(--god)}
+.scene .img{position:absolute;top:8px;left:8px;right:8px;font-size:10px;color:#0008}
+.vs ul{list-style:none;padding:0;margin:10px 0 0;text-align:left;font-size:13.5px}.vs li{margin:5px 0}
+.tst{position:relative;height:270px;margin:18px 0}.tst img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:100%;max-height:260px;border-radius:14px;box-shadow:0 8px 18px rgba(0,0,0,.15);opacity:0;transition:opacity .7s ease}.tst img.on{opacity:1}
+.deps img{display:block;width:100%;border-radius:14px;margin:0 0 10px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+/* resultado */
+.badge{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:6px 12px;border-radius:99px;margin-bottom:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.meter{margin:10px 0}.meter p{display:flex;justify-content:space-between;margin:0 0 4px;font-size:14px}
+.meter .t{height:10px;background:#f6ece3;border-radius:9px;overflow:hidden}.meter .t i{display:block;height:100%;border-radius:9px}
+.steps{list-style:none;padding:0;margin:0}.steps li{padding:8px 0 8px 30px;position:relative}.steps li::before{content:"✓";position:absolute;left:0;color:#fff;background:var(--red);width:22px;height:22px;border-radius:50%;text-align:center;font-size:13px;line-height:22px;top:9px}
+.loader{width:120px;height:120px;border-radius:50%;margin:30px auto;display:grid;place-items:center;font:800 28px "Baloo 2";color:var(--red);background:conic-gradient(var(--red) var(--p,0%),#f3e3d4 0)}
+.loader span{background:var(--bg);width:96px;height:96px;border-radius:50%;display:grid;place-items:center}
+/* oferta */
+.guar{display:flex;gap:14px;align-items:center;background:#fff1ee;border-radius:18px;padding:14px;margin:16px 0}.seal{width:96px;height:96px;flex:none;filter:drop-shadow(0 4px 6px rgba(120,70,0,.25))}.guar p{margin:0;font-size:15px}
+.rail{overflow:hidden;margin:10px -18px;padding:4px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.track{display:flex;gap:10px;width:max-content;animation:run 40s linear infinite}.rail:hover .track,.rail:active .track{animation-play-state:paused}.track .mc{width:210px;margin:0;flex-direction:column;gap:6px;flex:none}.track .mc s{margin:auto 0 0;padding:0}@keyframes run{to{transform:translateX(calc(-50% - 5px))}}@media (prefers-reduced-motion:reduce){.rail{overflow-x:auto}}
+.mcg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0}.mcg .mc{margin:0;flex-direction:column;gap:6px}.mcg .mc s{margin:auto 0 0;padding:0}.mcg .mc:first-child{grid-column:1/-1}.mc{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}.mc .ico{font-size:30px;color:var(--red);flex:none;line-height:1}.mc small{display:inline-block;font-weight:800;font-size:11px;color:#fff;background:var(--go);border-radius:99px;padding:3px 9px;margin-bottom:4px}.mc.x{border:2px solid var(--go);background:var(--greenl)}.mc.x .ico{color:var(--god)}.mc b{display:block;font-size:16px}.mc p{margin:2px 0 0;font-size:14px;color:var(--soft)}.mc s{margin-left:auto;color:var(--soft);font-size:14px;white-space:nowrap;padding-left:6px}
+.sumr{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.sumr s{color:var(--soft);white-space:nowrap}
+.mods{list-style:none;padding:0;margin:0}.mods li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.mods li b{white-space:nowrap}
+.price{text-align:center;background:#fff;border:2px solid var(--red);border-radius:20px;padding:18px;margin:16px 0}
+.price s{color:var(--soft)}.price .big{font-size:48px;color:var(--go)}.buy{background:var(--go)!important;box-shadow:0 6px 0 var(--god)!important}.price{border-color:var(--go)!important}.save{display:inline-block;background:var(--greenl);color:var(--god);font-weight:800;border-radius:99px;padding:4px 12px;font-size:14px;margin-top:6px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}summary{font-weight:800;cursor:pointer}
+.wa{background:#e7ddd3;border-radius:16px;padding:12px}.wa p{background:#fff;border-radius:10px;padding:8px 10px;margin:6px 30px 6px 0;font-size:14px}.wa p.me{background:#dcf8c6;margin:6px 0 6px 30px}
+</style>
+
+<script>
+{
+const foot=document.getElementById('foot'),app=document.getElementById('app'),prog=document.getElementById('prog'),back=document.getElementById('back');
+const A={};let hist=[];
+
+
+const VS=`<div class="vs"><div class="s"><span class="tag">SEM O APP</span><div class="scene"><img decoding="async" src="imagens/sem.webp" alt=""><span class="val">R$ 0,00</span></div><ul><li>✕ Dinheiro acaba no dia 10</li><li>✕ Vergonha de pedir</li><li>✕ Medo da fatura</li></ul></div><div class="c"><span class="tag">COM O DINHEIRO DELA</span><div class="scene"><img decoding="async" src="imagens/com.webp" alt=""><span class="val">+ R$ 230</span></div><ul><li>✓ Sabe pra onde vai cada real</li><li>✓ Sobra no fim do mês</li><li>✓ Compra sem pedir</li></ul></div></div>`;
+const VS2=`<div class="vs"><div class="s"><span class="tag">SEM O APP</span><div class="scene"><img decoding="async" src="imagens/osem.webp" alt=""></div></div><div class="c"><span class="tag">COM O APP</span><div class="scene"><img decoding="async" src="imagens/ocom.webp" alt=""></div></div></div>`;
+const S=[
+ {k:'start',render:()=>`<h1 style="text-align:center">Esse aplicativo está fazendo o salário durar o mês INTEIRO… <span class="hl">sem ganhar mais.</span></h1>
+ <p class="lead" style="text-align:center">Descubra em 2 minutos pra onde está indo o seu dinheiro, e como fazer ele sobrar.</p><div class="cg2"><div class="s"><img decoding="async" src="imagens/sem.webp" alt="Antes: triste com a carteira vazia"><span>ANTES</span></div><div class="c"><img decoding="async" src="imagens/com.webp" alt="Depois: feliz usando o app"><span>DEPOIS</span></div></div>
+ <button class="cta" data-next>QUERO MEU DINHEIRO SOBRANDO</button><div class="ticks"><span>✓ Teste gratuito</span><span>✓ Resultado em 2 min</span></div>`},
+ {k:'renda',q:'Hoje você tem um dinheiro que é só seu?',o:['Tenho salário','Faço uns bicos','Dependo do meu parceiro','Estou sem renda agora'],i:['money','hand-fist','users','prohibit']},
+ {k:'frase',q:'Qual dessas frases saiu da sua boca esse mês?',o:['“Não sei pra onde foi meu dinheiro”','“Amor, me passa R$ 20?”','“Filho, esse mês não dá”','“Vou pagar só o mínimo do cartão”'],i:['question','hand-coins','smiley-sad','credit-card']},
+ {k:'ralo',q:'Onde o seu dinheiro mais escapa?',o:['Mercado','Delivery e lanchinho','Cartão e parcelas','Filhos e família'],i:['shopping-cart','hamburger','credit-card','users-three']},
+ {k:'virada',render:()=>`<h2>Não é ganhar pouco. <span class="hl">É não ver pra onde vai.</span></h2>
+ <p class="lead">Quando o dinheiro some em gastos pequenos, você só percebe no dia 10. O Dinheiro Dela mostra cada real no celular, na hora.</p>
+ <div class="mat" id="mat"><img decoding="async" src="imagens/materia.webp" alt="Matéria: quase metade dos brasileiros não sabe pra onde vai o próprio dinheiro"><button class="more">Ler a matéria completa ▼</button></div>
+ <button class="cta" data-next>É ISSO QUE EU SINTO</button>`},
+ {k:'divida',q:'Você tem alguma dívida hoje?',o:['Cartão de crédito','Empréstimo ou crediário','Nome sujo','Não tenho dívida'],i:['credit-card','bank','warning-circle','check-circle']},
+ {k:'ba',render:()=>`<h2 style="text-align:center">De que lado você quer estar daqui a 30 dias?</h2>${VS}<button class="cta" data-next>EU QUERO O LADO COM ✓</button>`},
+ {k:'compromisso',q:'Se fosse simples, direto no celular, você começaria hoje?',o:['Sim, tô decidida','Sim, se for fácil de usar','Com certeza, já passou da hora'],i:['heart','device-mobile','rocket-launch']},
+ {k:'load',render:()=>`<h2>Cruzando suas respostas…</h2><div class="loader" id="ld"><span>0%</span></div><p class="lead" id="ldt" style="text-align:center">Analisando pra onde vai o seu dinheiro…</p><div class="tst" id="tst"></div>`,auto:true},
+ {k:'res',render:resultado},
+ {k:'oferta',render:oferta}
+];
+const total=S.length-1;
+
+function perfil(){
+ if(/Dependo|sem renda/.test(A.renda||''))return{img:'p-dep',n:'A Dependente',d:'Você cuida de tudo, mas não tem um dinheiro que seja só seu.',m:[30,15,60,20]};
+ if(/Cartão|Empréstimo|Nome/.test(A.divida||''))return{img:'p-end',n:'A Endividada Cansada',d:'Os juros estão comendo o seu salário antes dele chegar.',m:[35,55,15,20]};
+ if(/Não sei/.test(A.frase||''))return{img:'p-gas',n:'A Gastadora Invisível',d:'O seu dinheiro some em gastos pequenos que você nem vê.',m:[20,60,70,25]};
+ return{img:'p-qua',n:'A Quase Lá',d:'Você até tenta se organizar, mas nunca consegue guardar.',m:[55,70,75,30]};
+}
+function meter(l,v){const c=v<35?'var(--red)':v<60?'var(--pink)':'var(--green)';const s=v<35?'No limite':v<60?'Correndo atrás':'Em equilíbrio';return`<div class="meter"><p><span>${l}</span><b style="color:${c}">${s}</b></p><div class="t"><i style="width:${v}%;background:${c}"></i></div></div>`}
+function resultado(){const p=perfil();
+ return`<span class="badge">🚨 SEU DINHEIRO ESTÁ NO LIMITE</span><div class="ph2"><img decoding="async" src="imagens/${p.img}.webp" alt=""><div><h2 style="margin:0 0 4px">Seu perfil: <span class="hl">${p.n}</span></h2><p class="lead" style="margin:0">${p.d}</p></div></div>
+ <div class="card"><h3>Como está o seu mês hoje</h3>${meter('Controle do mês',p.m[0])}${meter('Dívidas',p.m[1])}${meter('Dinheiro só seu',p.m[2])}${meter('Reserva',p.m[3])}</div>
+ <div class="card"><h3>O que você me contou</h3><p>Você disse que <b>${(A.renda||'').toLowerCase()}</b>, que esse mês saiu da sua boca <b>${A.frase||''}</b> e que o seu dinheiro mais escapa em <b>${(A.ralo||'').toLowerCase()}</b>.</p>
+ <p>Isso mostra que o problema não é você: é não ter onde ver o seu dinheiro.</p><p><b>Se nada mudar…</b> daqui a 6 meses vai ser o mesmo salário sumindo antes do dia 10.</p></div>
+ <div class="card"><h3>Seus primeiros passos</h3><ul class="steps"><li>Descobrir pra onde vai cada real</li><li>Dividir o salário nos envelopes do app</li><li>Cortar os ralos invisíveis</li><li>Montar sua primeira reserva</li><li>Ter um dinheiro que é só seu</li></ul></div>
+ <button class="cta" data-next>VER MEU PLANO</button>`}
+function oferta(){const p=perfil();const mods=[
+['APLICATIVO','App Dinheiro Dela','Painel do mês, envelopes, planilhas e metas, tudo no celular',97,'device-mobile'],
+['MÓDULO 1','Pra onde vai seu dinheiro','Descubra os ralos invisíveis que comem o seu salário',27,'magnifying-glass'],
+['MÓDULO 2','O método dos envelopes','Divida o salário no dia em que ele cai e faça durar o mês',27,'envelope-simple'],
+['MÓDULO 3','Mercado mais barato','Lista, cardápio do mês e truques pra gastar menos',19,'shopping-cart'],
+['MÓDULO 4','Cartão de crédito sem medo','Use o cartão sem cair no rotativo e sem susto na fatura',19,'credit-card'],
+['MÓDULO 5','Saindo das dívidas','Como negociar e qual dívida pagar primeiro',27,'link-break'],
+['MÓDULO 6','Cortando gastos sem sofrer','Luz, água, internet, assinaturas e delivery mais baratos',19,'scissors'],
+['MÓDULO 7','Sua primeira reserva','Comece a guardar com R$ 5 e nunca mais fique no zero',17,'piggy-bank'],
+['MÓDULO EXTRA','Seu próprio dinheiro','Descubra o que você já sabe fazer e pode virar renda',17,'hand-coins'],
+['PRESENTE','Lista de mercado econômica','Pronta pra imprimir ou usar no celular',7,'list-checks'],
+['PRESENTE','Desafio dos R$ 5','30 dias pra criar o hábito de guardar',7,'fire']];
+ const sum=mods.reduce((a,m)=>a+m[3],0),brl=v=>'R$ '+v.toFixed(2).replace('.',',');
+ return`<span class="badge">${p.n}, seu plano está pronto!</span><h2>Seu salário durando o mês inteiro, <span class="hl">direto no celular.</span></h2>
+ ${VS2}
+ <img decoding="async" class="appshot" src="imagens/app-telas.webp" alt="Telas do app Dinheiro Dela">
+ <div class="card"><h3>Esse app é pra você se…</h3><ul class="steps"><li>O salário some antes do dia 10</li><li>Você tem que pedir até pra um batom</li><li>Já tentou planilha e abandonou</li><li>Vive com medo da fatura</li></ul></div>
+ <div class="card"><h3>Por que dessa vez vai funcionar</h3><p>Planilha pede que você entenda de finanças e lembre de tudo. O Dinheiro Dela faz a conta por você, no celular, e mostra na hora quanto ainda pode gastar.</p></div>
+ <h2 style="margin-top:22px">O que você vai receber</h2><div class="rail"><div class="track">${[...mods,...mods].map(m=>`<div class="mc${/EXTRA|PRESENTE/.test(m[0])?' x':''}"><i class="ph-duotone ph-${m[4]} ico"></i><div>${/EXTRA|PRESENTE/.test(m[0])?`<small>${m[0]}</small>`:''}<b>${m[1]}</b><p>${m[2]}</p></div><s>${brl(m[3])}</s></div>`).join('')}</div></div>
+ <div class="card"><h3>Tudo isso junto</h3>${mods.map(m=>`<div class="sumr"><span>${m[1]}</span><s>${brl(m[3])}</s></div>`).join('')}<div class="sumr" style="border:0;font-weight:800"><span>Total</span><s>${brl(sum)}</s></div></div>
+ <div class="price"><div>De <s>${brl(sum)}</s> por apenas</div><div class="big">R$ 29,90</div><div style="font-size:14px;color:var(--soft)">pagamento único · acesso imediato</div><span class="save">Você economiza ${brl(sum-29.9)} hoje</span><a class="cta buy" href="https://pay.kiwify.com.br/Udj1VpG">QUERO MEU DINHEIRO SOBRANDO</a></div>
+ <div class="guar"><svg class="seal" viewBox="0 0 120 120" aria-label="Garantia de 7 dias"><defs><radialGradient id="gd" cx="40%" cy="35%"><stop offset="0" stop-color="#FFE9A3"/><stop offset=".55" stop-color="#E9B23A"/><stop offset="1" stop-color="#B9801B"/></radialGradient><path id="arc" d="M24,62 A36,36 0 0 1 96,62"/><path id="arc2" d="M28,66 A32,32 0 0 0 92,66"/></defs><polygon points="118.0,60.0 111.6,66.8 116.0,75.0 108.0,79.9 110.2,89.0 101.3,91.7 101.0,101.0 91.7,101.3 89.0,110.2 79.9,108.0 75.0,116.0 66.8,111.6 60.0,118.0 53.2,111.6 45.0,116.0 40.1,108.0 31.0,110.2 28.3,101.3 19.0,101.0 18.7,91.7 9.8,89.0 12.0,79.9 4.0,75.0 8.4,66.8 2.0,60.0 8.4,53.2 4.0,45.0 12.0,40.1 9.8,31.0 18.7,28.3 19.0,19.0 28.3,18.7 31.0,9.8 40.1,12.0 45.0,4.0 53.2,8.4 60.0,2.0 66.8,8.4 75.0,4.0 79.9,12.0 89.0,9.8 91.7,18.7 101.0,19.0 101.3,28.3 110.2,31.0 108.0,40.1 116.0,45.0 111.6,53.2" fill="#C8901F"/><circle cx="60" cy="60" r="49" fill="url(#gd)" stroke="#fff6d8" stroke-width="2"/><circle cx="60" cy="60" r="41" fill="none" stroke="#8a5a0b" stroke-width="1" stroke-dasharray="2 3"/><text font-family="Baloo 2,sans-serif" font-weight="800" font-size="11" fill="#6b4306" letter-spacing="2"><textPath href="#arc" startOffset="50%" text-anchor="middle">GARANTIA</textPath></text><text x="60" y="70" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="36" fill="#7a2a00">7</text><text x="60" y="84" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="11" fill="#6b4306">DIAS</text><text font-family="Nunito,sans-serif" font-weight="800" font-size="7" fill="#6b4306" letter-spacing="1"><textPath href="#arc2" startOffset="50%" text-anchor="middle">SATISFAÇÃO</textPath></text></svg><p><b>Teste por 7 dias sem risco.</b> Entra, olha tudo e começa a usar. Se não for pra você, devolvemos 100% do seu dinheiro, sem perguntas.</p></div>
+ <div class="card"><h3>Não é só com você</h3><div class="mat"><img decoding="async" src="imagens/materia.webp" alt="Matéria: quase metade dos brasileiros não sabe pra onde vai o próprio dinheiro"><button class="more">Ler a matéria completa ▼</button></div></div>
+ <div class="card"><h3>O que elas estão dizendo</h3><div class="deps"><img decoding="async" src="imagens/dep1.webp" alt=""><img decoding="async" src="imagens/dep2.webp" alt=""><img decoding="async" src="imagens/dep3.webp" alt=""></div></div>
+ <div class="card"><h3>Dúvidas</h3>${[
+['Eu ganho pouco. Serve pra mim?','Serve, e é justamente pra você. O Dinheiro Dela foi feito pra quem ganha pouco e precisa que cada real renda até o fim do mês.'],
+['Não entendo nada de finanças. Vou conseguir?','Vai. Você só anota o que entra e o que sai, e o app faz todas as contas e mostra tudo em barras, envelopes e cofrinho.'],
+['Já tentei planilha e abandonei. Por que agora vai ser diferente?','Porque não é uma planilha pra você montar. Está tudo pronto no celular, e cada módulo termina com uma tarefa simples pra fazer na hora.'],
+['Não tenho tempo. Quanto tempo preciso por dia?','Poucos minutos. Lançar um gasto leva segundos, e cada módulo tem de 5 a 10 minutos.'],
+['Dependo do meu parceiro e não tenho renda. Serve pra mim?','Serve. Você organiza o dinheiro que passa pela sua mão e ainda tem o módulo Seu próprio dinheiro, pra descobrir o que você já sabe fazer e pode virar renda.'],
+['Estou cheia de dívidas e com o nome sujo. O app ajuda?','Ajuda. Tem um módulo só pra sair das dívidas, com como negociar e qual pagar primeiro, e uma planilha pra acompanhar cada uma.'],
+['Como eu recebo? Preciso baixar alguma coisa?','Você recebe o acesso logo após o pagamento e abre o app direto pelo link no celular, sem baixar nada na loja.'],
+['Preciso ligar o app na minha conta do banco?','Não. Você mesma lança os valores, sem passar senha ou dado do banco pra ninguém.'],
+['Dá pra organizar o dinheiro da casa toda, não só o meu?','Dá. Você pode colocar as contas da casa, dos filhos e o seu dinheiro separadinho nos envelopes.'],
+['E se eu não gostar?','Você tem 7 dias de garantia. Se não for pra você, devolvemos 100% do seu dinheiro, sem perguntas.']
+].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
+ <h3 style="text-align:center">O salário vai cair de novo. <span class="hl">A diferença é se ele vai sobrar.</span></h3>
+ <a class="cta buy" href="https://pay.kiwify.com.br/Udj1VpG">COMEÇAR AGORA POR R$ 29,90</a>`}
+function show(i){const s=S[i];hist.push(i);back.hidden=i===0;prog.style.width=Math.round(i/total*100)+'%';
+ app.innerHTML=`<div class="screen">${s.q?`<h2>${s.q}</h2>${s.o.map((o,j)=>`<button class="opt" data-a="${o.replace(/"/g,'&quot;')}">${s.i?`<span class="ic"><i class="ph-duotone ph-${s.i[j]}"></i></span>`:''}<span>${o}</span><b>›</b></button>`).join('')}`:s.render()}</div>`;
+ foot.innerHTML='';const c=app.querySelector('.cta[data-next]')||(s.k==='oferta'?app.querySelector('.cta'):null);if(c){const k=c.cloneNode(true);if(s.k!=='oferta')c.remove();foot.appendChild(k)}
+ window.scrollTo(0,0);
+ if(s.auto){let p=0;const ld=document.getElementById('ld'),tx=document.getElementById('ldt');const msgs=['Analisando pra onde vai o seu dinheiro…','Montando o seu perfil…','Seu plano está pronto!'];
+  const ts=document.getElementById('tst');ts.innerHTML=['dep1','dep2','dep3'].map((d,k)=>`<img decoding="async" src="imagens/${d}.webp" alt=""${k?'':' class="on"'}>`).join('');const ims=ts.querySelectorAll('img');let q=0;const tt=setInterval(()=>{ims[q].classList.remove('on');q=(q+1)%3;ims[q].classList.add('on')},2000);
+  const t=setInterval(()=>{p+=1;ld.style.setProperty('--p',p+'%');ld.firstChild.textContent=p+'%';tx.textContent=msgs[Math.min(2,Math.floor(p/40))];if(p>=100){clearInterval(t);clearInterval(tt);setTimeout(()=>show(i+1),400)}},60)}}
+const h=e=>{const o=e.target.closest('[data-a]'),n=e.target.closest('[data-next]');const i=hist[hist.length-1];
+ if(o){A[S[i].k]=o.dataset.a;show(i+1)}else if(n){show(i+1)}};app.addEventListener('click',h);app.addEventListener('click',e=>{const m=e.target.closest('.more');if(m)m.parentNode.classList.add('open')});foot.addEventListener('click',h);
+back.addEventListener('click',()=>{hist.pop();let p=hist.pop();while(p!==undefined&&S[p].auto)p=hist.pop();show(p??0)});
+show(0);
+document.addEventListener('click',e=>{const a=e.target.closest('a.buy');if(a&&location.search){const u=new URL(a.href);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));a.href=u}},true);
+const pre=['sem','com','materia','osem','ocom','app-telas','dep1','dep2','dep3'];window.addEventListener('load',()=>setTimeout(()=>pre.forEach(n=>{const i=new Image();i.src='imagens/'+n+'.webp'}),800));
+}
+</script>
+</body>
+</html>
