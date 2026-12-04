@@ -52,7 +52,7 @@ h1{font-size:32px}h2{font-size:26px}h3{font-size:20px}
 .lead{color:var(--soft);margin:0 0 18px}
 .hl{color:var(--red)}
 .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:14px 16px;margin:0 0 10px;border:2px solid var(--line);background:var(--card);border-radius:16px;font:600 16px/1.3 Nunito;color:var(--ink);text-align:left;cursor:pointer}
-.opt:hover,.opt:focus-visible{border-color:var(--pink);outline:none;background:var(--pinkl)}
+.opt:focus-visible{border-color:var(--pink);outline:none;background:var(--pinkl)}@media(hover:hover){.opt:hover{border-color:var(--pink);background:var(--pinkl)}}.opt{-webkit-tap-highlight-color:transparent}
 .opt span{flex:1}.opt .ic{flex:none;width:32px;height:32px;display:grid;place-items:center;font-size:30px;color:var(--red)}.ic i{--ph-duotone-opacity:.35}.opt b{color:var(--pink);font-size:22px}
 .cta{text-align:center;text-decoration:none;line-height:58px!important;display:block;width:100%;min-height:58px;border:0;border-radius:16px;background:var(--red);color:#fff;font:800 17px/1.2 Nunito;cursor:pointer;box-shadow:0 6px 0 #8f0019;margin:18px 0 8px}
 .cta:active{transform:translateY(3px);box-shadow:0 3px 0 #8f0019}
@@ -122,7 +122,7 @@ h1{font-size:32px}h2{font-size:26px}h3{font-size:20px}
 .loader span{background:var(--bg);width:96px;height:96px;border-radius:50%;display:grid;place-items:center}
 /* oferta */
 .guar{display:flex;gap:14px;align-items:center;background:#fff1ee;border-radius:18px;padding:14px;margin:16px 0}.seal{width:96px;height:96px;flex:none;filter:drop-shadow(0 4px 6px rgba(120,70,0,.25))}.guar p{margin:0;font-size:15px}
-.rail{overflow:hidden;margin:10px -18px;padding:4px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.track{display:flex;gap:10px;width:max-content;animation:run 40s linear infinite}.rail:hover .track,.rail:active .track{animation-play-state:paused}.track .mc{width:210px;margin:0;flex-direction:column;gap:6px;flex:none}.track .mc s{margin:auto 0 0;padding:0}@keyframes run{to{transform:translateX(calc(-50% - 5px))}}@media (prefers-reduced-motion:reduce){.rail{overflow-x:auto}}
+.rail{overflow-x:auto;scrollbar-width:none;margin:10px -18px;padding:4px 18px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.rail::-webkit-scrollbar{display:none}.track{display:flex;gap:10px;width:max-content}.track .mc{width:210px;margin:0;flex-direction:column;gap:6px;flex:none}.track .mc s{margin:auto 0 0;padding:0}
 .mcg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0}.mcg .mc{margin:0;flex-direction:column;gap:6px}.mcg .mc s{margin:auto 0 0;padding:0}.mcg .mc:first-child{grid-column:1/-1}.mc{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}.mc .ico{font-size:30px;color:var(--red);flex:none;line-height:1}.mc small{display:inline-block;font-weight:800;font-size:11px;color:#fff;background:var(--go);border-radius:99px;padding:3px 9px;margin-bottom:4px}.mc.x{border:2px solid var(--go);background:var(--greenl)}.mc.x .ico{color:var(--god)}.mc b{display:block;font-size:16px}.mc p{margin:2px 0 0;font-size:14px;color:var(--soft)}.mc s{margin-left:auto;color:var(--soft);font-size:14px;white-space:nowrap;padding-left:6px}
 .sumr{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.sumr s{color:var(--soft);white-space:nowrap}
 .mods{list-style:none;padding:0;margin:0}.mods li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.mods li b{white-space:nowrap}
@@ -212,14 +212,15 @@ function oferta(){const p=perfil();const mods=[
 ].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
  <h3 style="text-align:center">O salário vai cair de novo. <span class="hl">A diferença é se ele vai sobrar.</span></h3>
  <a class="cta buy" href="https://pay.kiwify.com.br/Udj1VpG">COMEÇAR AGORA POR R$ 29,90</a>`}
-function show(i){const s=S[i];hist.push(i);back.hidden=i===0;prog.style.width=Math.round(i/total*100)+'%';
+function rail(){const r=app.querySelector('.rail');if(!r)return;let hold=0,x=r.scrollLeft;const stop=()=>{hold=Date.now()+2500;x=r.scrollLeft};['touchstart','pointerdown','wheel'].forEach(e=>r.addEventListener(e,stop,{passive:true}));r.addEventListener('scroll',()=>{if(Date.now()<hold)x=r.scrollLeft},{passive:true});const half=()=>r.querySelector('.track').scrollWidth/2;(function t(){if(!document.body.contains(r))return;if(Date.now()>hold){x+=0.6;if(x>=half())x-=half();r.scrollLeft=x}requestAnimationFrame(t)})()}
+let lockT=0;function show(i){lockT=Date.now();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();const s=S[i];hist.push(i);back.hidden=i===0;prog.style.width=Math.round(i/total*100)+'%';
  app.innerHTML=`<div class="screen">${s.q?`<h2>${s.q}</h2>${s.o.map((o,j)=>`<button class="opt" data-a="${o.replace(/"/g,'&quot;')}">${s.i?`<span class="ic"><i class="ph-duotone ph-${s.i[j]}"></i></span>`:''}<span>${o}</span><b>›</b></button>`).join('')}`:s.render()}</div>`;
  foot.innerHTML='';const c=app.querySelector('.cta[data-next]')||(s.k==='oferta'?app.querySelector('.cta'):null);if(c){const k=c.cloneNode(true);if(s.k!=='oferta')c.remove();foot.appendChild(k)}
- window.scrollTo(0,0);
+ window.scrollTo(0,0);rail();
  if(s.auto){let p=0;const ld=document.getElementById('ld'),tx=document.getElementById('ldt');const msgs=['Analisando pra onde vai o seu dinheiro…','Montando o seu perfil…','Seu plano está pronto!'];
   const ts=document.getElementById('tst');ts.innerHTML=['dep1','dep2','dep3'].map((d,k)=>`<img decoding="async" src="imagens/${d}.webp" alt=""${k?'':' class="on"'}>`).join('');const ims=ts.querySelectorAll('img');let q=0;const tt=setInterval(()=>{ims[q].classList.remove('on');q=(q+1)%3;ims[q].classList.add('on')},2000);
   const t=setInterval(()=>{p+=1;ld.style.setProperty('--p',p+'%');ld.firstChild.textContent=p+'%';tx.textContent=msgs[Math.min(2,Math.floor(p/40))];if(p>=100){clearInterval(t);clearInterval(tt);setTimeout(()=>show(i+1),400)}},60)}}
-const h=e=>{const o=e.target.closest('[data-a]'),n=e.target.closest('[data-next]');const i=hist[hist.length-1];
+const h=e=>{if(Date.now()-lockT<450)return;const o=e.target.closest('[data-a]'),n=e.target.closest('[data-next]');const i=hist[hist.length-1];
  if(o){A[S[i].k]=o.dataset.a;show(i+1)}else if(n){show(i+1)}};app.addEventListener('click',h);app.addEventListener('click',e=>{const m=e.target.closest('.more');if(m)m.parentNode.classList.add('open')});foot.addEventListener('click',h);
 back.addEventListener('click',()=>{hist.pop();let p=hist.pop();while(p!==undefined&&S[p].auto)p=hist.pop();show(p??0)});
 show(0);
